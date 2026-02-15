@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flash-Blog{% endblock %}
+
+{% block content %}
+<div class="posts-container">
+    <h1>Recent Posts</h1>
+    
+    {% if posts %}
+        <div class="posts-list">
+            {% for post in posts %}
+                <article class="post-card">
+                    <h2 class="post-title">
+                        <a href="{{ url_for('blog.view_post', post_id=post.id) }}">{{ post.title }}</a>
+                    </h2>
+                    <div class="post-meta">
+                        <span class="post-author">By <a href="{{ url_for('blog.user_posts', username=post.username) }}">{{ post.username }}</a></span>
+                        <span class="post-date">{{ post.created_at }}</span>
+                        <span class="post-views">{{ post.views }} views</span>
+                    </div>
+                    <p class="post-excerpt">{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+                </article>
+            {% endfor %}
+        </div>
+        
+        {% if total_pages > 1 %}
+            <nav class="pagination">
+                {% if page > 1 %}
+                    <a href="{{ url_for('blog.index', page=page-1) }}" class="btn">Previous</a>
+                {% endif %}
+                <span class="page-info">Page {{ page }} of {{ total_pages }}</span>
+                {% if page < total_pages %}
+                    <a href="{{ url_for('blog.index', page=page+1) }}" class="btn">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <p class="no-posts">No posts yet. Be the first to create one!</p>
+    {% endif %}
+</div>
+{% endblock %}

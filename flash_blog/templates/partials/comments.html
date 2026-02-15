@@ -1,0 +1,11 @@
+{% for comment in comments %}
+<div class="comment">
+    <div class="comment-meta">
+        <span class="comment-author">{{ comment.username }}</span>
+        <span class="comment-date">{{ comment.created_at }}</span>
+    </div>
+    <p class="comment-content">{{ comment.content }}</p>
+</div>
+{% empty %}
+<p class="no-comments">No comments yet.</p>
+{% endfor %}

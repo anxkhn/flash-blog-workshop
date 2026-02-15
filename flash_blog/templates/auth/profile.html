@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Flash-Blog{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h1>{{ user.username }}'s Profile</h1>
+    
+    <div class="profile-info">
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Member since:</strong> {{ user.created_at }}</p>
+    </div>
+    
+    <form method="POST" class="profile-form">
+        <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" rows="4">{{ user.bio }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+    
+    <div class="profile-posts">
+        <h2>Posts by {{ user.username }}</h2>
+        <a href="{{ url_for('blog.user_posts', username=user.username) }}">View all posts</a>
+    </div>
+</div>
+{% endblock %}

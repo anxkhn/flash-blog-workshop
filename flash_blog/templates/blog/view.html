@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Flash-Blog{% endblock %}
+
+{% block content %}
+<article class="post-full">
+    <h1 class="post-title">{{ post.title }}</h1>
+    <div class="post-meta">
+        <span class="post-author">By <a href="{{ url_for('blog.user_posts', username=post.username) }}">{{ post.username }}</a></span>
+        <span class="post-date">{{ post.created_at }}</span>
+        <span class="post-views">{{ post.views }} views</span>
+    </div>
+    <div class="post-content">
+        {{ post.content }}
+    </div>
+    
+    {% if session.user_id == post.author_id %}
+        <div class="post-actions">
+            <a href="{{ url_for('blog.edit_post', post_id=post.id) }}" class="btn">Edit</a>
+            <form action="{{ url_for('blog.delete_post', post_id=post.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this post?')">Delete</button>
+            </form>
+        </div>
+    {% endif %}
+    
+    <section class="comments-section">
+        <h2>Comments</h2>
+        
+        <div id="comments-list">
+            {% include "partials/comments.html" %}
+        </div>
+        
+        {% if session.user_id %}
+            <form hx-post="{{ url_for('blog.add_comment', post_id=post.id) }}" hx-target="#comments-list" class="comment-form">
+                <div class="form-group">
+                    <label for="content">Add a comment</label>
+                    <textarea id="content" name="content" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post Comment</button>
+            </form>
+        {% else %}
+            <p><a href="{{ url_for('auth.login') }}">Login</a> to comment.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

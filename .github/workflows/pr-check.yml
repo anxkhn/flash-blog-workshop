@@ -1,0 +1,30 @@
+name: PR Description Check
+
+on:
+  pull_request:
+    types: [opened, edited]
+
+jobs:
+  check-pr-description:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR description length
+        run: |
+          DESCRIPTION="${{ github.event.pull_request.body }}"
+          
+          # Check if description exists
+          if [ -z "$DESCRIPTION" ]; then
+            echo "Error: Pull request description is empty"
+            echo "Please provide a description of your changes."
+            exit 1
+          fi
+          
+          # Check minimum length (at least 50 characters)
+          LENGTH=${#DESCRIPTION}
+          if [ $LENGTH -lt 50 ]; then
+            echo "Error: Pull request description is too short ($LENGTH characters)"
+            echo "Please provide a more detailed description (at least 50 characters)."
+            exit 1
+          fi
+          
+          echo "Pull request description meets requirements."

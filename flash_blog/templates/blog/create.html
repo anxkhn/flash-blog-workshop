@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Create Post - Flash-Blog{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Create New Post</h1>
+    <form method="POST" class="post-form">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required autofocus>
+        </div>
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="10" required></textarea>
+        </div>
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" name="published" value="1" checked>
+                Publish immediately
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Post</button>
+    </form>
+</div>
+{% endblock %}
