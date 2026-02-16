@@ -9,6 +9,7 @@ class Config:
     POSTS_PER_PAGE = 10
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024
     DEBUG = os.environ.get("FLASK_DEBUG", "True").lower() == "true"
+    MIN_PASSWORD_LENGTH = 8
 
 
 class TestConfig(Config):
