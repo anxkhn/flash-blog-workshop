@@ -9,10 +9,27 @@ from flash_blog.database import get_db, query_db
 
 
 def hash_password(password):
+    """Hash a password using SHA-256.
+
+    Args:
+        password: The plain text password to hash.
+
+    Returns:
+        A hexadecimal string representation of the hashed password.
+    """
     return hashlib.sha256(password.encode()).hexdigest()
 
 
 def verify_password(password, hash):
+    """Verify a password against a stored hash.
+
+    Args:
+        password: The plain text password to verify.
+        hash: The stored hash to compare against.
+
+    Returns:
+        True if the password matches the hash, False otherwise.
+    """
     return hash_password(password) == hash
 
 
