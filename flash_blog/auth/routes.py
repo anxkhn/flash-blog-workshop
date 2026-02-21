@@ -9,6 +9,13 @@ from flash_blog.database import get_db, query_db
 
 
 def hash_password(password):
+    """Return the SHA-256 hex digest of a plaintext password.
+
+    Args:
+            password (str): Plain-text string to be converted.
+    Returns:
+            str: 64-character hexadecimal SHA-256 digest.
+    """
     return hashlib.sha256(password.encode()).hexdigest()
 
 
