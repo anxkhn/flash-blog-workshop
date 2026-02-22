@@ -5,14 +5,14 @@
 {% block content %}
 <div class="search-container">
     <h1>Search Posts</h1>
-    
+
     <form class="search-form" hx-get="{{ url_for('blog.search') }}" hx-target="#search-results">
         <div class="form-group">
-            <input type="text" name="q" value="{{ query }}" placeholder="Search posts..." autofocus>
+            <input type="text" name="q" value="{{ query }}" placeholder="Search posts by title, content, or author..." autofocus>
         </div>
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
-    
+
     <div id="search-results">
         {% include "partials/search_results.html" %}
     </div>
