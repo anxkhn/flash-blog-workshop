@@ -1,6 +1,7 @@
 """Authentication routes for Flash-Blog."""
 
 import hashlib
+import re  # 添加正则表达式模块
 
 from flask import flash, redirect, render_template, request, session, url_for
 
@@ -22,6 +23,21 @@ def hash_password(password):
 
 def verify_password(password, hash):
     """Verify a password against a stored hash.
+def is_valid_email(email):
+    """Validate email format using regex.
+    
+    Args:
+        email: Email string to validate
+        
+    Returns:
+        True if email format is valid, False otherwise
+    """
+    # 邮箱验证正则表达式
+    # 匹配: user@domain.com, user.name@domain.co.uk, user+tag@domain.org
+    email_regex = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+    
+    return re.match(email_regex, email) is not None
+
 
     Args:
         password: The plain text password to verify.
@@ -46,6 +62,22 @@ def register():
 
         if len(password) < 8:
             flash("Password must be at least 8 characters", "error")
+            return render_template("auth/register.html")
+
+        
+        # 检查邮箱格式（新增验证）
+        if not is_valid_email(email):
+            flash("Please enter a valid email address", "error")
+            return render_template("auth/register.html")
+
+        # 检查用户名长度（可选增强）
+        if len(username) < 3:
+            flash("Username must be at least 3 characters", "error")
+            return render_template("auth/register.html")
+
+        # 检查邮箱长度（可选增强）
+        if len(email) > 254:  # RFC 5321限制
+            flash("Email address is too long", "error")
             return render_template("auth/register.html")
 
         db = get_db()
