@@ -3,7 +3,7 @@
 import hashlib
 
 from flask import flash, redirect, render_template, request, session, url_for
-
+from flash_blog.config import MIN_PASSWORD_LENGTH
 from flash_blog.auth import auth_bp
 from flash_blog.database import get_db, query_db
 
@@ -44,8 +44,8 @@ def register():
             flash("All fields are required", "error")
             return render_template("auth/register.html")
 
-        if len(password) < 8:
-            flash("Password must be at least 8 characters", "error")
+        if len(password) < MIN_PASSWORD_LENGTH:
+            flash("Password must be at least {MIN_PASSWORD_LENGTH} characters", "error")
             return render_template("auth/register.html")
 
         db = get_db()
