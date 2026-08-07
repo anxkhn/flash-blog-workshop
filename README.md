@@ -55,7 +55,7 @@ uv sync
 
 3. Run the application:
 ```bash
-uv run flask --app run:app run
+uv run flask --app flash_blog:create_app run
 ```
 
 4. Open your browser at `http://localhost:5000`
@@ -69,7 +69,7 @@ The application uses SQLite in development mode. For testing, an in-memory datab
 Set the `DATABASE_PATH` environment variable:
 ```bash
 export DATABASE_PATH=blog.db
-uv run flask --app run:app run
+uv run flask --app flash_blog:create_app run
 ```
 
 ## Project Structure
