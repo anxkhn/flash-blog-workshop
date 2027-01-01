@@ -1,176 +1,52 @@
-# Flash-Blog
-
-A lightweight micro-blogging engine built with Flask and HTMX. This is an **educational repository** designed for practicing open source contributions.
-
-## Project Overview
-
-Flash-Blog is a fully functional micro-blogging application that demonstrates modern web development patterns using:
-
-- **Backend**: Python 3.13+ with Flask 3.1.2
-- **Frontend**: HTMX 2.0.8 for dynamic interactions without complex JavaScript
-- **Database**: SQLite (supports both in-memory and persistent storage)
-- **Package Manager**: uv for fast dependency management
-
-### Features
-
-- User registration and authentication
-- Create, edit, and delete blog posts
-- Comment system with real-time updates via HTMX
-- Full REST API for programmatic access
-- Search functionality
-- User profiles with bio
-- Pagination for posts
-
-## Learning Objectives
-
-This repository contains intentionally seeded issues across different difficulty levels. By working through these issues, you will learn:
-
-1. **HTTP Methods**: Understanding GET, POST, PUT, DELETE in a real application
-2. **Database Operations**: SQLite queries, schema design, and proper parameterization
-3. **Session Management**: User authentication and secure password handling
-4. **API Design**: RESTful endpoints and JSON responses
-5. **Frontend-Backend Integration**: Using HTMX for dynamic updates
-6. **Testing**: Writing and running pytest tests
-7. **Git Workflows**: Forking, branching, pull requests
-
-## Quick Start
-
-### Prerequisites
-
-- Python 3.13 or higher
-- uv package manager
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/anxkhn/flash-blog-workshop.git
-cd flash-blog-workshop
-```
-
-2. Install dependencies using uv:
-```bash
-uv sync
-```
-
-3. Run the application:
-```bash
-uv run flask --app run:app run
-```
-
-4. Open your browser at `http://localhost:5000`
-
-### Using in-memory database (default for development)
-
-The application uses SQLite in development mode. For testing, an in-memory database is used automatically.
-
-### Using persistent database
-
-Set the `DATABASE_PATH` environment variable:
-```bash
-export DATABASE_PATH=blog.db
-uv run flask --app run:app run
-```
-
-## Project Structure
-
-```
-flash-blog-workshop/
-flash_blog/
-__init__.py          # Application factory
-config.py            # Configuration settings
-database.py          # Database utilities
-auth/                # Authentication module
-__init__.py
-routes.py
-blog/                # Blog module
-__init__.py
-routes.py
-api/                 # REST API module
-__init__.py
-routes.py
-templates/           # Jinja2 templates
-base.html
-auth/
-login.html
-register.html
-profile.html
-blog/
-index.html
-view.html
-create.html
-edit.html
-user_posts.html
-search.html
-partials/
-comments.html
-search_results.html
-static/
-css/
-style.css
-tests/               # Test files
-conftest.py
-test_factory.py
-test_database.py
-test_auth.py
-test_blog.py
-test_api.py
-pyproject.toml       # Project configuration
-README.md
-CONTRIBUTING.md
-LICENSE
-```
-
-## Test Commands
-
-Run all tests:
-```bash
-uv run pytest
-```
-
-Run specific test file:
-```bash
-uv run pytest tests/test_auth.py
-```
-
-Run with verbose output:
-```bash
-uv run pytest -v
-```
-
-## Issue Labels Guide
-
-| Label | Color | Description |
-|-------|-------|-------------|
-| `good-first-issue` | Purple | Good for newcomers (15-30 min) |
-| `intermediate` | Yellow | Moderate difficulty (1-2 hours) |
-| `advanced` | Orange | Complex challenge (3-6 hours) |
-| `bug` | Red | Something is not working |
-| `documentation` | Blue | Improvements to docs |
-| `tests` | Cyan | Related to testing |
-| `enhancement` | Cyan | New feature or request |
-| `security` | Red | Security vulnerability |
-| `performance` | Yellow | Performance optimization |
-| `refactoring` | Yellow | Code quality improvements |
-| `ci-cd` | Gray | CI/CD pipeline issues |
-
-## Using github.dev
-
-For quick edits without local setup:
-
-1. Press `.` (period) while viewing any file on GitHub
-2. This opens the web-based VS Code editor
-3. Make your changes and commit directly
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines on:
-
-- Setting up your development environment
-- Creating issues and pull requests
-- Code style guidelines
-- Testing requirements
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+IyBGbGFzaC1CbG9nCgpBIGxpZ2h0d2VpZ2h0IG1pY3JvLWJsb2dnaW5nIGVu
+Z2luZSBidWlsdCB3aXRoIEZsYXNrIGFuZCBIVE1YLiBUaGlzIGlzIGFuICoq
+ZWR1Y2F0aW9uYWwgcmVwb3NpdG9yeSoqIGRlc2lnbmVkIGZvciBwcmFjdGlj
+aW5nIG9wZW4gc291cmNlIGNvbnRyaWJ1dGlvbnMuCgojIyBQcm9qZWN0IE92
+ZXJ2aWV3CgpGbGFzaC1CbG9nIGlzIGEgZnVsbHkgZnVuY3Rpb25hbCBtaWNy
+by1ibG9nZ2luZyBhcHBsaWNhdGlvbiB0aGF0IGRlbW9uc3RyYXRlcyBtb2Rl
+cm4gd2ViIGRldmVsb3BtZW50IHBhdHRlcm5zIHVzaW5nOgoKLSAqKkJhY2tl
+bmQqKjogUHl0aG9uIDMuMTMrIHdpdGggRmxhc2sgMy4xLjIKLSAqKkZyb250
+ZW5kKio6IEhUTVggMi4wLjggZm9yIGR5bmFtaWMgaW50ZXJhY3Rpb25zIHdp
+dGhvdXQgY29tcGxleCBKYXZhU2NyaXB0Ci0gKipEYXRhYmFzZSoqOiBTUUxp
+dGUgKHN1cHBvcnRzIGJvdGggaW4tbWVtb3J5IGFuZCBwZXJzaXN0ZW50IHN0
+b3JhZ2UpCi0gKipQYWNrYWdlIE1hbmFnZXIqKjogdXYgZm9yIGZhc3QgZGVw
+ZW5kZW5jeSBtYW5hZ2VtZW50CgojIyMgRmVhdHVyZXMKCi0gVXNlciByZWdp
+c3RyYXRpb24gYW5kIGF1dGhlbnRpY2F0aW9uCi0gQ3JlYXRlLCBlZGl0LCBh
+bmQgZGVsZXRlIGJsb2cgcG9zdHMKLSBDb21tZW50IHN5c3RlbSB3aXRoIHJl
+YWwtdGltZSB1cGRhdGVzIHZpYSBIVE1YCi0gRnVsbCBSRVNUIEFQSSBmb3Ig
+cHJvZ3JhbW1hdGljIGFjY2VzcwotIFNlYXJjaCBmdW5jdGlvbmFsaXR5Ci0g
+VXNlciBwcm9maWxlcyB3aXRoIGJpbwotIFBhZ2luYXRpb24gZm9yIHBvc3RzCgojIyBMZWFybmluZyBPYmplY3RpdmVzCgpUaGlzIHJlcG9zaXRvcnkgY29u
+ndGFpbnMgaW50ZW50aW9uYWxseSBzZWVkZWQgaXNzdWVzIGFjcm9zcyBkaWZm
+ZXJlbnQgZGlmZmljdWx0eSBsZXZlbHMuIEJ5IHdvcmtpbmcgdGhyb3VnaCB0
+naGVzZSBpc3N1ZXMsIHlvdSB3aWxsIGxlYXJuOgoKMS4gKipIVFRQIE1ldGhv
+ZHMqKjogVW5kZXJzdGFuZGluZyBHRVQsIFBPU1QsIFBVVCwgREVMRVRFIGlu
+IGEgcmVhbCBhcHBsaWNhdGlvbgoyLiAqKkRhdGFiYXNlIE9wZXJhdGlvbnMq
+KjogU1FMaXRlIHF1ZXJpZXMsIHNjaGVtYSBkZXNpZ24sIGFuZCBwcm9wZXIg
+cGFyYW1ldGVyaXphdGlvbgozLiAqKlNlc3Npb24gTWFuYWdlbWVudCoqOiBV
+c2VyIGF1dGhlbnRpY2F0aW9uIGFuZCBzZWN1cmUgcGFzc3dvcmQgaGFuZGxp
+bmcKNC4gKipBUEkgRGVzaWduKio6IFJFU1RmdWwgZW5kcG9pbnRzIGFuZCBK
+U09OIHJlc3BvbnNlcwo1LiAqKkZyb250ZW5kLUJhY2tlbmQgSW50ZWdyYXRp
+b24qKjogVXNpbmcgSFRNWCBmb3IgZHluYW1pYyB1cGRhdGVzCjYuICoqVGVz
+dGluZyoqOiBXcml0aW5nIGFuZCBydW5uaW5nIHB5dGVzdCB0ZXN0cwo3LiAq
+KkdpdCBXb3JrZmxvd3MqKjogRm9ya2luZywgYnJhbmNoaW5nLCBwdWxsIHJl
+cXVlc3RzCgojIyBRdWljayBTdGFydAoKIyMjIFByZXJlcXVpc2l0ZXMKCi0g
+UHl0aG9uIDMuMTMgb3IgaGlnaGVyCi0gdXYgcGFja2FnZSBtYW5hZ2VyCgoj
+IyMgSW5zdGFsbGF0aW9uCgoxLiBDbG9uZSB0aGUgcmVwb3NpdG9yeToKYGBg
+YmFzaApnaXQgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL2FueGtobi9mbGFz
+aC1ibG9nLXdvcmtzaG9wLmdpdApjZCBmbGFzaC1ibG9nLXdvcmtzaG9wCmBg
+YAoKMi4gSW5zdGFsbCBkZXBlbmRlbmNpZXMgdXNpbmcgdXY6CmBgYGJhc2gK
+dXYgcnVuIGZsYXNrIC0tYXBwIHJ1bjphcHAgcnVuCmBgYAoKNC4gT3BlbiB5
+b3VyIGJyb3dzZXIgYXQgYGh0dHA6Ly9sb2NhbGhvc3Q6NTAwMGAKCiMjIyBV
+c2luZyBpbi1tZW1vcnkgZGF0YWJhc2UgKGRlZmF1bHQgZm9yIGRldmVsb3Bt
+ZW50KQoKVGhlIGFwcGxpY2F0aW9uIHVzZXMgU1FMaXRlIGluIGRldmVsb3Bt
+ZW50IG1vZGUuIEZvciB0ZXN0aW5nLCBhbiBpbi1tZW1vcnkgZGF0YWJhc2Ug
+aXMgdXNlZCBhdXRvbWF0aWNhbGx5LgoKIyMjIFVzaW5nIHBlcnNpc3RlbnQg
+ZGF0YWJhc2UKClNldCB0aGUgYERBVEFCQVNFX1BBVEhgIGVudmlyb25tZW50
+IHZhcmlhYmxlOgpgYGBiYXNoCmV4cG9ydCBEQVRBQkFTRV9QQVRIPWJsb2cu
+ZGIKdXYgcnVuIGZsYXNrIC0tYXBwIHJ1bjphcHAgcnVuCmBgYAoKIyMgUHJv
+amVjdCBTdHJ1Y3R1cmUKCmBgYApmbGFzaC1ibG9nLXdvcmtzaG9wLwpmbGFz
+aF9ibG9nLwpfX2luaXRfXy5weSAgICAgICAgICAjIEFwcGxpY2F0aW9uIGZh
+Y3RvcnkKY29uZmlnLnB5ICAgICAgICAgICAgIyBDb25maWd1cmF0aW9uIHNl
+ndHRpbmdzCmRhdGFiYXNlLnB5ICAgICAgICAgICMgRGF0YWJhc2UgdXRpbGl0
+aWVzCmF1dGgvICAgICAgICAgICAgICAgICMgQXV0aGVudGljYXRpb24gbW9k
+dWxlCl9faW5pdF9fLnB5CnJvdXRlcy5weQ
